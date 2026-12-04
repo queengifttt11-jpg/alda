@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Buatt Sayangkuu💕</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Patrick Hand', cursive;
+            background: #ffffff;
+            color: #111111;
+        }
+
+        #app {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* PAGE SYSTEM */
+
+        .page {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(25px);
+            transition:
+                opacity .6s ease,
+                transform .6s ease,
+                visibility .6s;
+            scrollbar-width: none;
+        }
+
+        .page::-webkit-scrollbar {
+            display: none;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        /* PAGE 1 — ENVELOPE */
+
+        #page1 {
+            min-height: 100%;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px 20px 45px;
+        }
+
+        .intro-title {
+            color: #111111;
+            font-size: clamp(29px, 8vw, 38px);
+            line-height: 1;
+            margin-bottom: clamp(22px, 6vw, 32px);
+        }
+
+        /* ENVELOPE */
+
+        .envelope-container {
+            position: relative;
+            width: clamp(210px, 62vw, 260px);
+            height: clamp(140px, 42vw, 170px);
+            cursor: pointer;
+            margin-bottom: clamp(24px, 7vw, 40px);
+            animation: envelopeFloat 2.2s ease-in-out infinite;
+        }
+
+        @keyframes envelopeFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        .envelope {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 90%;
+            background: #111111;
+            border-radius: 9px;
+            overflow: hidden;
+        }
+
+        .envelope::before,
+        .envelope::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-top: calc(clamp(140px, 42vw, 170px) * .45) solid transparent;
+            z-index: 3;
+        }
+
+        .envelope::before {
+            left: 0;
+            border-right: calc(clamp(210px, 62vw, 260px) / 2) solid #222222;
+        }
+
+        .envelope::after {
+            right: 0;
+            border-left: calc(clamp(210px, 62vw, 260px) / 2) solid #222222;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: calc(clamp(210px, 62vw, 260px) / 2) solid transparent;
+            border-right: calc(clamp(210px, 62vw, 260px) / 2) solid transparent;
+            border-top: calc(clamp(140px, 42vw, 170px) * .46) solid #333333;
+            z-index: 6;
+            transform-origin: top center;
+            transition: transform .8s ease;
+        }
+
+        .envelope-heart {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -5%);
+            z-index: 10;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: clamp(36px, 11vw, 48px);
+        }
+
+        .envelope-container.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .email-hint {
+            color: #111111;
+            font-size: clamp(25px, 7.5vw, 33px);
+            line-height: 1.1;
+        }
+
+        /* PAGE 2 — SURPRISE MESSAGE */
+
+        #page2 {
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(18px, 5vw, 45px);
+        }
+
+        .email-card {
+            width: min(90vw, 850px);
+            min-height: min(58vh, 470px);
+            background: #111111;
+            border-radius: clamp(16px, 4vw, 25px);
+            color: #ffffff;
+            padding: clamp(28px, 7vw, 45px) clamp(25px, 7vw, 45px);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+            transform: rotate(-1deg);
+        }
+
+        .email-label {
+            display: block;
+            font-size: clamp(18px, 5vw, 24px);
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        .email-value {
+            display: block;
+            font-size: clamp(18px, 5vw, 24px);
+            line-height: 1.1;
+            margin-bottom: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .email-message-label {
+            margin-top: clamp(22px, 6vw, 35px);
+            margin-bottom: 10px;
+            font-size: clamp(18px, 5vw, 24px);
+        }
+
+        .email-message {
+            font-size: clamp(18px, 5vw, 24px);
+            line-height: 1.3;
+            margin-bottom: clamp(40px, 10vw, 75px);
+        }
+
+        .attachment {
+            display: block;
+            margin: auto;
+            padding: 10px 22px;
+            border: 2px solid #ffffff;
+            border-radius: 30px;
+            background: transparent;
+            color: #ffffff;
+            font-family: 'Patrick Hand', cursive;
+            font-size: clamp(18px, 5vw, 24px);
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .attachment:hover {
+            background: #ffffff;
+            color: #111111;
+            transform: scale(1.05);
+        }
+
+        .attachment:active {
+            transform: scale(.92);
+        }
+
+        /* PAGE 3 — LONG TEXT */
+
+        #page3 {
+            width: 100%;
+            min-height: 100%;
+            background: #111111;
+            color: #ffffff;
+            padding-bottom: 60px;
+        }
+
+        /* TOP DECORATION */
+
+        .bunting {
+            position: relative;
+            width: 100%;
+            height: clamp(45px, 12vw, 65px);
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .bunting-line {
+            position: absolute;
+            top: 10px;
+            left: -5%;
+            width: 110%;
+            height: 2px;
+            background: #ffffff;
+        }
+
+        .flag {
+            width: 0;
+            height: 0;
+            border-left: clamp(12px, 4vw, 18px) solid transparent;
+            border-right: clamp(12px, 4vw, 18px) solid transparent;
+            border-top: clamp(23px, 7vw, 34px) solid #ffffff;
+        }
+
+        .flag:nth-child(2n) {
+            border-top-color: #111111;
+        }
+
+        .flag:nth-child(3n) {
+            border-top-color: #333333;
+        }
+
+        .flag:nth-child(4n) {
+            border-top-color: #ffffff;
+        }
+
+        /* CONTENT */
+
+        .birthday-content {
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+            padding: 15px clamp(20px, 6vw, 40px) 50px;
+        }
+
+        /* BIRTHDAY TEXT */
+
+        .birthday-title {
+            color: #ffffff;
+            font-size: clamp(19px, 5.5vw, 23px);
+            line-height: 1.2;
+            font-weight: 400;
+            margin-bottom: 18px;
+        }
+
+        .birthday-message {
+            color: #ffffff;
+            font-size: clamp(17px, 4.8vw, 20px);
+            line-height: 1.38;
+        }
+
+        .birthday-message p {
+            margin-bottom: 20px;
+        }
+
+        /* RESTART BUTTON */
+
+        .replay-btn {
+            display: block;
+            margin: auto;
+            padding: 9px 27px;
+            border: 2px solid #ffffff;
+            border-radius: 30px;
+            background: transparent;
+            color: #ffffff;
+            font-family: 'Patrick Hand', cursive;
+            font-size: clamp(18px, 5vw, 21px);
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .replay-btn:active {
+            transform: scale(.9);
+        }
+
+        .replay-btn:hover {
+            background: #ffffff;
+            color: #111111;
+        }
+
+        /* MUSIC BUTTON */
+
+        .music-button {
+            position: fixed;
+            right: 14px;
+            bottom: 14px;
+            z-index: 100;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, .8);
+            background: #111111;
+            color: #ffffff;
+            font-size: 19px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* FLOATING HEARTS */
+
+        .heart {
+            position: fixed;
+            bottom: -30px;
+            z-index: 2;
+            color: rgba(0, 0, 0, .35);
+            pointer-events: none;
+            animation: heartFloat linear forwards;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(0);
+            }
+
+            15% {
+                opacity: .6;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-110vh) rotate(30deg);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (min-width: 700px) {
+            .email-card {
+                width: min(80vw, 850px);
+            }
+
+            .birthday-message {
+                max-width: 750px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        @media (max-height: 650px) {
+            #page1 {
+                padding-top: 15px;
+                padding-bottom: 25px;
+            }
+
+            .intro-title {
+                margin-bottom: 15px;
+            }
+
+            .envelope-container {
+                transform: scale(.78);
+                margin-bottom: 0;
+            }
+
+            .email-hint {
+                font-size: 24px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- PAGE 1 — ENVELOPE -->
+
+    <section id="page1" class="page active">
+
+        <h1 class="intro-title">
+            Hey, Sayang! ♡
+        </h1>
+
+        <div
+            class="envelope-container"
+            id="envelope"
+            onclick="openEnvelope()"
+        >
+
+            <div class="envelope">
+
+                <div class="envelope-flap"></div>
+
+                <div class="envelope-heart">
+                    ♥
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="email-hint">
+            You've got a little surprise!
+        </div>
+
+    </section>
+
+    <!-- PAGE 2 — SURPRISE MESSAGE -->
+
+    <section id="page2" class="page">
+
+        <div class="email-card">
+
+            <span class="email-label">
+                From:
+            </span>
+
+            <span class="email-value">
+                Aldamuu, your favorite person ♡
+            </span>
+
+            <span class="email-label">
+                To:
+            </span>
+
+            <span class="email-value">
+               M Hasbi Ribhi
+            </span>
+
+            <div class="email-message-label">
+                Message:
+            </div>
+
+            <div class="email-message">
+                A little note for you! ♡
+            </div>
+
+            <button
+                class="attachment"
+                onclick="openBirthday()"
+            >
+                Open your surprise
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- PAGE 3 — LONG TEXT -->
+
+    <section id="page3" class="page">
+
+        <div class="bunting">
+
+            <div class="bunting-line"></div>
+
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+
+        </div>
+
+        <div class="birthday-content">
+
+            <!-- LONG TEXT -->
+
+            <div class="birthday-message">
+
+                <p>
+                    hai mas hasbiii sayangggg❤️<br>
+                    ini aldamuu💕<br>
+                    30 November 2026
+                </p>
+
+                <p>
+                    Pernahkah kamu berpikir, betapa lucunya cara semesta mempertemukan dua manusia yang diam-diam saling menyukai, tetapi sama-sama tidak tahu bahwa perasaan itu ternyata berbalas?
+                </p>
+
+                <p>
+                    Kalau aku boleh mengulang satu bagian dari hidupku, mungkin aku akan memilih bulan November. Bukan karena bulan itu paling indah, bukan pula karena segala sesuatu berjalan sempurna, melainkan karena sejak November tahun lalu, ada satu nama yang perlahan-lahan mengambil tempat begitu istimewa di dalam pikiranku. Namamu M Hasbi Ribhi D.S
+                </p>
+
+                <p>
+                    Lucu, ya? Bagaimana mungkin seseorang yang awalnya hanya menjadi bagian kecil dari hari-hariku, perlahan berubah menjadi seseorang yang selalu ingin kutemukan dalam setiap keramaian? Seseorang yang kehadirannya sederhana, tetapi mampu membuat hal-hal biasa terasa begitu istimewa.
+                </p>
+
+                <p>
+                    Sejak November tahun lalu, aku sudah menyukaimu. Diam-diam, tanpa banyak suara, tanpa keberanian untuk benar-benar mengatakan apa yang sebenarnya sedang tumbuh di dalam hati. Aku hanya menjadi perempuan yang sesekali memperhatikanmu, menyimpan kekaguman-kekaguman kecil, dan membiarkan perasaanku berjalan sejauh yang ia mampu.
+                </p>
+
+                <p>
+                    Satu tahun, sayang. Satu tahun aku menyimpan perasaan itu.
+                </p>
+
+                <p>
+                    Dan ternyata, bagian paling tidak masuk akal sekaligus paling indah dari semuanya adalah kamu juga menyukaiku.
+                </p>
+
+                <p>
+                    Bayangkan, dua orang yang ternyata saling memiliki rasa, tetapi tidak pernah benar-benar tahu bahwa mereka sedang berjalan menuju satu sama lain. Seperti dua garis yang selama ini berjalan sendiri-sendiri, lalu pada suatu titik dipertemukan dalam sebuah persimpangan yang tidak pernah kita rencanakan.
+                </p>
+
+                <p>
+                    Aku tidak pernah menyangka bahwa seseorang yang selama ini hanya bisa kukagumi dari kejauhan, ternyata juga menyimpan kekaguman yang sama kepadaku. Ternyata aku bukan satu-satunya yang diam-diam memperhatikan. Ternyata ada hati lain yang juga berdebar dengan cara yang hampir serupa.
+                </p>
+
+                <p>
+                    Lalu pada saat 27 Juli ku beranikan diriku untuk hanya sekadar basa basi "mas hasbi masakannya enak banget makasih ya" dan berlanjut sampai sekarang.
+                </p>
+
+                <p>
+                    Lalu datanglah 30 Agustus.
+                </p>
+
+                <p>
+                    Hari ketika sebuah cincin menjadi salah satu kenangan yang tidak akan mudah kulupakan. Mungkin bagi orang lain cincin hanyalah benda kecil yang melingkar di jari, tetapi bagiku, ada begitu banyak makna yang ikut melingkar bersamanya. Ada harapan, ada rasa, ada sesuatu yang sulit dijelaskan dengan kata-kata.
+                </p>
+
+                <p>
+                    Kemudian, 19 September menjadi salah satu tanggal yang juga akan selalu punya tempat tersendiri dalam cerita kita. Kita ketahuan menjalin hubungan di pondok pesantren. Kita dihukum, tidak diperbolehkan berkomunikasi selama satu bulan lamanya.
+                </p>
+
+                <p>
+                    Satu bulan tanpa percakapan, tanpa pesan, tanpa kesempatan untuk sekadar bertanya bagaimana harimu. Mungkin terdengar sederhana bagi orang lain, tetapi bagi dua manusia yang sedang ingin saling mengenal lebih jauh, satu bulan tentu bukan waktu yang sebentar.
+                </p>
+
+                <p>
+                    Namun, tahukah kamu bagian yang paling kusukai dari masa itu?
+                </p>
+
+                <p>
+                    Kita ternyata masih bisa menemukan cara untuk saling menyampaikan rasa, bahkan ketika kata-kata tidak lagi menjadi jembatan.
+                </p>
+
+                <p>
+                    Ada dadah-dadahan kecil yang mungkin terlihat biasa bagi orang lain, tetapi terasa luar biasa bagiku. Ada senyum-senyuman yang diam-diam kita tukarkan. Ada tatapan singkat yang seolah mengatakan, "Aku masih di sini." Ada hal-hal kecil yang mungkin tidak akan pernah dipahami orang lain, tetapi justru menjadi bahasa rahasia di antara kita.
+                </p>
+
+                <p>
+                    Kita belajar bahwa kasih sayang tidak selalu membutuhkan percakapan panjang. Terkadang, sebuah senyuman dari kejauhan sudah cukup untuk membuat seseorang merasa diingat. Terkadang, lambaian tangan sederhana bisa menggantikan begitu banyak kalimat yang tidak sempat diucapkan.
+                </p>
+
+                <p>
+                    Lucu sekali, ya? Kita sedang tidak diperbolehkan berkomunikasi, tetapi justru pada masa itu aku menemukan begitu banyak alasan untuk semakin menyayangimu.
+                </p>
+
+                <p>
+                    Aku kira cinta hanya tumbuh melalui percakapan, perhatian, dan pertemuan. Ternyata tidak. Ada kalanya cinta tumbuh melalui kesabaran, melalui jarak, melalui hal-hal kecil yang tidak pernah masuk dalam rencana, tetapi justru menjadi kenangan paling berharga.
+                </p>
+
+                <p>
+                    Hingga akhirnya, 30 November datang.
+                </p>
+
+                <p>
+                    Hari ketika kamu benar-benar mengungkapkan perasaanmu dan aku menerima ajakanmu untuk menjalani hubungan ini.
+                </p>
+
+                <p>
+                    Aku tidak tahu bagaimana harus menjelaskan perasaanku saat itu. Rasanya seperti seseorang yang sudah lama berdiri di depan sebuah pintu, kemudian suatu hari pintu itu terbuka dan ternyata ada seseorang yang selama ini juga menungguku dari sisi lainnya.
+                </p>
+
+                <p>
+                    Betapa indahnya mengetahui bahwa perasaan yang selama ini kusimpan ternyata tidak bertepuk sebelah tangan.
+                </p>
+
+                <p>
+                    Dan sekarang, kita sudah sampai pada satu bulan perjalanan sebagai sepasang kekasih. Mungkin bagimu kita baru satu bulan. Namun, bagiku, ada satu tahun yang ikut hidup di dalam satu bulan ini. Ada satu tahun kekaguman, satu tahun diam-diam menyukai, satu tahun menyimpan harapan, dan akhirnya ada satu bulan ketika aku bisa menyebutmu sebagai seseorang yang secara resmi sedang berjalan bersamaku.
+                </p>
+
+                <p>
+                    Jadi, kalau suatu hari kamu bertanya sejak kapan aku menyayangimu, jawabannya bukan hanya sejak 30 November. Jauh sebelum hari itu, bahkan sebelum kita berani menyebut hubungan ini sebagai sebuah hubungan, perasaanku sudah lebih dahulu mengenalmu.
+                </p>
+
+                <p>
+                    Dan sekarang, setelah benar-benar mengenalmu lebih dekat, ternyata ada banyak hal yang membuatku semakin jatuh hati.
+                </p>
+
+                <p>
+                    Kamu itu ganteng, tahu? Bahkan terkadang aku merasa semesta terlalu murah hati ketika menciptakan seseorang sepertimu. Manis, menyenangkan, punya sisi yang membuatku gemas, dan entah bagaimana selalu punya cara untuk membuatku tersenyum. Kamu punya daya tarik yang mungkin tidak selalu kamu sadari. Ada sesuatu dari dirimu yang membuatku ingin terus mengenalmu, bahkan pada bagian-bagian yang belum sempat kamu ceritakan.
+                </p>
+
+                <p>
+                    Kamu the best, setidaknya dalam semestaku. Bukan berarti kamu harus selalu sempurna, bukan berarti kamu tidak boleh melakukan kesalahan. Justru aku ingin mengenalmu sebagai manusia seutuhnya dengan kelebihan, kekurangan, kebiasaan-kebiasaan kecil, keras kepalamu, tingkah lucumu, bahkan sisi dirimu yang mungkin tidak selalu kamu tunjukkan kepada orang lain.
+                </p>
+
+                <p>
+                    Aku tidak ingin hanya menyukai bagian terbaik darimu. Aku ingin belajar memahami bahwa kamu juga manusia yang bisa lelah, bisa salah, bisa kecewa, dan bisa memiliki hari-hari yang tidak mudah.
+                </p>
+
+                <p>
+                    Aku ingin menjadi seseorang yang tidak hanya hadir ketika semuanya menyenangkan, tetapi juga mampu menghargai proses ketika keadaan sedang tidak baik-baik saja.
+                </p>
+
+                <p>
+                    Sayang, aku tidak tahu akan seperti apa perjalanan kita setelah ini. Aku tidak tahu rintangan apa yang sedang menunggu di depan sana. Bisa jadi ada persoalan yang datang dari dalam diri kita sendiri, dari perbedaan pemikiran, ego, kesalahpahaman, atau hal-hal yang belum mampu kita komunikasikan dengan baik. Bisa juga ada hal-hal dari luar yang bahkan tidak pernah kita duga sebelumnya.
+                </p>
+
+                <p>
+                    Aku tidak ingin menjanjikan bahwa hubungan ini akan selalu dipenuhi kebahagiaan. Sebab aku tahu, hubungan bukan hanya tentang dua orang yang saling menyukai, melainkan tentang dua orang yang bersedia terus belajar memahami satu sama lain.
+                </p>
+
+                <p>
+                    Akan ada hari ketika kita mungkin tidak sepemikiran. Akan ada waktu ketika keadaan tidak berjalan sesuai keinginan. Mungkin suatu saat kita harus menghadapi sesuatu yang membuat kita bertanya-tanya mengapa perjalanan ini harus sesulit itu.
+                </p>
+
+                <p>
+                    Tetapi, jika nanti hari-hari seperti itu datang, aku berharap kita tidak buru-buru menyerah hanya karena keadaan sedang tidak berpihak kepada kita.
+                </p>
+
+                <p>
+                    Aku ingin kita belajar berbicara, bukan saling mendiamkan. Belajar memahami, bukan hanya ingin dimengerti. Belajar meminta maaf tanpa merasa kalah, dan memaafkan tanpa terus-menerus mengungkit kesalahan yang sudah berlalu.
+                </p>
+
+                <p>
+                    Aku ingin kita tetap menjadi dua manusia yang saling memilih, bahkan ketika memilih satu sama lain membutuhkan lebih banyak kesabaran.
+                </p>
+
+                <p>
+                    Aku juga ingin kamu tahu bahwa aku menyayangimu dengan sungguh-sungguh. Bukan sekadar karena kamu ganteng, bukan hanya karena kamu manis, bukan pula karena kamu pernah memberiku cincin atau karena sekarang kita sudah memiliki sebuah hubungan.
+                </p>
+
+                <p>
+                    Aku menyayangimu karena kamu adalah kamu. Karena ada sesuatu yang tumbuh dalam diriku setiap kali aku mengingat bagaimana cerita ini bermula. Karena kamu adalah seseorang yang pernah hanya bisa kukagumi diam-diam, tetapi sekarang bisa kusapa dengan panggilan sayang.
+                </p>
+
+                <p>
+                    Dan terkadang aku masih merasa tidak percaya. Dari sekian banyak manusia yang bisa saja hadir dalam hidupku, ternyata aku dipertemukan dengan seseorang yang ternyata juga menyimpan perasaan kepadaku.
+                </p>
+
+                <p>
+                    Kita seperti dua orang yang sama-sama jatuh, tetapi ternyata jatuh ke arah yang sama. sama-sama menyimpan rasa, dan tanpa benar-benar mengetahui isi hati masing-masing, ternyata kita sedang menuju cerita yang serupa.
+                </p>
+
+                <p>
+                    Betapa menggemaskannya takdir itu.
+                </p>
+
+                <p>
+                    Kalau saja perasaan bisa diputar seperti sebuah film, aku ingin sesekali kembali ke November tahun lalu. Melihat diriku yang masih diam-diam menyukaimu, lalu membisikkan kepadanya bahwa suatu hari nanti, laki-laki yang sedang ia kagumi itu ternyata akan menyukainya juga.
+                </p>
+
+                <p>
+                    Aku ingin mengatakan kepadanya, "Sabar sedikit lagi. Ternyata perasaanmu tidak sedang berjalan sendirian."
+                </p>
+
+                <p>
+                    Terima kasih sudah hadir dalam cerita yang bahkan tidak pernah berani kubayangkan akan menjadi seperti ini. Terima kasih sudah memberiku kesempatan untuk mengenalmu bukan hanya sebagai seseorang yang kukagumi, tetapi juga sebagai seseorang yang bisa kucintai dengan lebih dekat.
+                </p>
+
+                <p>
+                    Terima kasih untuk cincin pada 30 Agustus, untuk senyum-senyuman selama masa hukuman, untuk dadah-dadahan yang sederhana, dan untuk keberanianmu pada 30 November.
+                </p>
+
+                <p>
+                    Aku tidak tahu apakah kamu menyadari betapa berharganya hal-hal kecil itu bagiku. Namun, percayalah, aku menyimpannya baik-baik di dalam ingatan.
+                </p>
+
+                <p>
+                    Satu bulan mungkin masih terlalu muda untuk disebut perjalanan yang panjang. Tetapi aku berharap ini bukan sekadar satu bulan yang indah, melainkan permulaan dari begitu banyak bulan berikutnya yang akan kita lewati bersama.
+                </p>
+
+                <p>
+                    Jika kelak kita sampai pada bulan-bulan yang lebih jauh, aku ingin kita masih bisa tertawa ketika mengingat betapa lucunya awal hubungan ini. Betapa kita pernah harus saling mencuri senyum dari kejauhan. Betapa sebuah lambaian tangan pernah menjadi bentuk komunikasi paling romantis yang kita punya. Dan betapa dua orang yang awalnya hanya saling mengagumi akhirnya diberi kesempatan untuk saling memiliki.
+                </p>
+
+                <p>
+                    Aku tidak meminta kita menjadi pasangan yang sempurna. Aku hanya berharap kita tidak berhenti menjadi pasangan yang mau berusaha.
+                </p>
+
+                <p>
+                    Semoga kamu tetap menjadi seseorang yang ingin kukenali setiap hari. Semoga aku juga tetap menjadi seseorang yang ingin kamu pilih. Semoga tidak ada ego yang lebih besar daripada kasih sayang kita, tidak ada kesalahpahaman yang lebih kuat daripada keinginan kita untuk saling memahami, dan tidak ada rintangan yang membuat kita lupa mengapa dahulu kita memutuskan untuk memulai.
+                </p>
+
+                <p>
+                    Kalau suatu hari nanti dunia terasa terlalu ramai dan keadaan terasa terlalu berat, semoga kita masih ingat bahwa pernah ada dua manusia yang diam-diam saling menyukai sejak November, yang pernah dipisahkan oleh aturan, tetapi masih menemukan cara untuk saling tersenyum.
+                </p>
+
+                <p>
+                    Dan semoga, setelah segala kemungkinan yang belum kita ketahui itu, kita masih menjadi dua orang yang sama-sama ingin pulang kepada cerita ini.
+                </p>
+
+                <p>
+                    Aku sayang kamu. Sangat sayang.
+                </p>
+
+                <p>
+                    Bahkan mungkin lebih banyak daripada yang mampu kutuliskan dalam surat sepanjang ini. Aku mencintaimu dengan segala ketulusan yang sedang kupelajari, dengan segala harapan yang sedang kujaga, dan dengan segala doa yang diam-diam kuselipkan untuk kita.
+                </p>
+
+                <p>
+                    Selamat satu bulan untuk hubungan kita, dan selamat satu tahun untuk perasaan yang diam-diam lebih dahulu tumbuh di dalam diriku.
+                </p>
+
+                <p>
+                    Dari perempuan yang sudah menyukaimu sejak November tahun lalu, yang ternyata tidak sendirian dalam perasaannya, dan yang hari ini masih jatuh cinta kepada laki-laki yang sama.
+                </p>
+
+                <p>
+                    Kalau boleh meminta satu hal kepada waktu, aku tidak meminta agar ia berjalan lebih cepat. Aku hanya meminta agar ia memberi kita cukup banyak kesempatan untuk saling mengenal, saling memperbaiki, dan saling mencintai lebih lama.
+                </p>
+
+                <p>
+                    Sebab, dari sekian banyak kebetulan yang pernah terjadi dalam hidupku, dipertemukan denganmu dan mengetahui bahwa kamu ternyata juga menyukaiku adalah salah satu kebetulan yang paling ingin kusyukuri.
+                </p>
+
+                <p>
+                    I love you, my favorite person. Jangan bosan menjadi bagian dari cerita yang sejak awal sudah begitu kusukai
+                </p>
+
+                <button
+                    class="replay-btn"
+                    onclick="replay()"
+                >
+                    ↻ replay
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- BACKGROUND MUSIC -->
+
+    <audio
+        id="music"
+        loop
+        preload="auto"
+    >
+
+        <source
+            src="music.mp3"
+            type="audio/mpeg"
+        >
+
+    </audio>
+
+    <!-- MUSIC BUTTON -->
+
+    <button
+        class="music-button"
+        id="musicButton"
+        onclick="toggleMusic()"
+        aria-label="Toggle background music"
+    >
+        ♪
+    </button>
+
+</div>
+
+<script>
+
+    /* ELEMENTS */
+
+    const page1 =
+        document.getElementById("page1");
+
+    const page2 =
+        document.getElementById("page2");
+
+    const page3 =
+        document.getElementById("page3");
+
+    const envelope =
+        document.getElementById("envelope");
+
+    const music =
+        document.getElementById("music");
+
+    const musicButton =
+        document.getElementById("musicButton");
+
+    let musicPlaying = false;
+
+    /* BACKGROUND MUSIC */
+
+    function startMusic() {
+
+        music.volume = 0.55;
+
+        music.play()
+
+            .then(() => {
+
+                musicPlaying = true;
+
+                musicButton.innerHTML = "♫";
+
+            })
+
+            .catch(() => {
+
+                musicPlaying = false;
+
+            });
+
+    }
+
+    /* TRY AUTOPLAY */
+
+    window.addEventListener("load", () => {
+
+        startMusic();
+
+    });
+
+    /* MOBILE AUTOPLAY FALLBACK */
+
+    document.addEventListener("click", () => {
+
+        if (!musicPlaying) {
+
+            startMusic();
+
+        }
+
+    });
+
+    /* MUSIC ON / OFF */
+
+    function toggleMusic() {
+
+        if (music.paused) {
+
+            startMusic();
+
+        }
+
+        else {
+
+            music.pause();
+
+            musicPlaying = false;
+
+            musicButton.innerHTML = "♪";
+
+        }
+
+    }
+
+    /* PAGE 1 → PAGE 2 */
+
+    function openEnvelope() {
+
+        envelope.classList.add("open");
+
+        startMusic();
+
+        setTimeout(() => {
+
+            page1.classList.remove("active");
+
+            page2.classList.add("active");
+
+        }, 650);
+
+    }
+
+    /* PAGE 2 → PAGE 3 */
+
+    function openBirthday() {
+
+        page2.classList.remove("active");
+
+        page3.classList.add("active");
+
+        page3.scrollTop = 0;
+
+        startMusic();
+
+    }
+
+    /* RESTART */
+
+    function replay() {
+
+        page1.classList.remove("active");
+
+        page2.classList.remove("active");
+
+        page3.classList.remove("active");
+
+        page2.scrollTop = 0;
+
+        page3.scrollTop = 0;
+
+        envelope.classList.remove("open");
+
+        setTimeout(() => {
+
+            page1.classList.add("active");
+
+        }, 100);
+
+        startMusic();
+
+    }
+
+    /* FLOATING HEART ANIMATION */
+
+    function createHeart() {
+
+        if (!page3.classList.contains("active")) {
+
+            return;
+
+        }
+
+        const heart =
+            document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML =
+            Math.random() > 0.5
+                ? "♡"
+                : "♥";
+
+        heart.style.left =
+            Math.random() * 100 + "%";
+
+        heart.style.fontSize =
+            (12 + Math.random() * 12) + "px";
+
+        heart.style.animationDuration =
+            (5 + Math.random() * 5) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        }, 10000);
+
+    }
+
+    setInterval(createHeart, 1300);
+
+    /* PREVENT DOUBLE-TAP ZOOM */
+
+    let lastTouchEnd = 0;
+
+    document.addEventListener(
+        "touchend",
+        function (event) {
+
+            const now = Date.now();
+
+            if (now - lastTouchEnd <= 300) {
+
+                event.preventDefault();
+
+            }
+
+            lastTouchEnd = now;
+
+        },
+        false
+    );
+
+</script>
+
+</body>
+</html>
